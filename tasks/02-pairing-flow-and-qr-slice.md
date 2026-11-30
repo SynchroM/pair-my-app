@@ -25,8 +25,8 @@ Implement the full QR-based pairing lifecycle end-to-end across `server/` and `s
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] E2E test in `tests/` boots a real Relay instance and exercises the full flow via the SDK: Desktop `startPairing` → build QR payload → Mobile `completePairing` → Desktop sequential poll returns `desktopToken` & `partnerName`.
-- [ ] E2E test verifies that:
+- [x] E2E test in `tests/` boots a real Relay instance and exercises the full flow via the SDK: Desktop `startPairing` → build QR payload → Mobile `completePairing` → Desktop sequential poll returns `desktopToken` & `partnerName`.
+- [x] E2E test verifies that:
   - `pairingCode` cannot be reused twice (`404`).
   - `pollToken` is not exposed in QR helpers and wrong/missing `pollToken` is rejected (`401`/`404`).
   - Expired Pending Pairings (after 10-minute TTL, tested via injectable clock) return `404` and are never written to SQLite.
