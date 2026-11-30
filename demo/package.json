@@ -1,0 +1,13 @@
+{
+  "name": "@pairmyapp/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@pairmyapp/sdk": "*"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "pair-my-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "sdk",
+    "demo"
+  ],
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "npm run build -w sdk && npm run typecheck --workspaces --if-present && tsc --noEmit -p tests/tsconfig.json",
+    "test": "rstest run",
+    "build": "npm run build -w sdk && npm run build -w server && npm run build -w demo"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@rstest/core": "^0.12.6",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

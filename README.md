@@ -32,4 +32,7 @@ The relay is built in TypeScript (Node.js 26 LTS) as a self-hostable Docker cont
 
 ## Project Status
 
-Architecture, protocol specification, and tooling decisions are documented. Implementation is organized into vertical, E2E-testable slices in [tasks/](./tasks) starting with [Task 01](./tasks/01-workspace-and-healthz-slice.md).
+Architecture, protocol specification, and tooling decisions are documented. Implementation is organized into vertical, E2E-testable slices in [tasks/](./tasks):
+
+- [x] [Task 01: Monorepo Workspace, Server Skeleton & `/healthz` Slice](./tasks/01-workspace-and-healthz-slice.md)
+- [ ] [Task 02: Pairing Flow & QR Payload Slice (Server + SDK + E2E)](./tasks/02-pairing-flow-and-qr-slice.md) (next)

@@ -22,6 +22,6 @@ Set up the Node.js 26 LTS + npm Workspaces monorepo foundation (`server/`, `sdk/
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` all pass cleanly from the repo root.
-- [ ] Integration test in `tests/` boots the real Fastify server against a temporary SQLite database and verifies `GET /healthz` returns `200` with `{ "status": "ok" }`.
-- [ ] Integration test verifies `GET /healthz` returns `503` when the database is closed/unavailable.
+- [x] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` all pass cleanly from the repo root.
+- [x] Integration test in `tests/` boots the real Fastify server against a temporary SQLite database and verifies `GET /healthz` returns `200` with `{ "status": "ok" }`.
+- [x] Integration test verifies `GET /healthz` returns `503` when the database is closed/unavailable.
