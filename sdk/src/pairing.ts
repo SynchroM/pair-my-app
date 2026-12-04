@@ -46,6 +46,53 @@ export interface CompletePairingResult {
   partnerName: string;
 }
 
+export interface StoredPairing {
+  pairId: string;
+  token: string;
+  partnerName: string;
+  appId?: string;
+  relayUrl?: string;
+}
+
+export interface PairingStateClearer {
+  clear(): void | Promise<void>;
+}
+
+export interface PairingStorage extends PairingStateClearer {
+  get(): StoredPairing | null;
+  set(pairing: StoredPairing): void;
+  clear(): void;
+}
+
+export interface UnpairOptions {
+  relayUrl: string;
+  token: string;
+  connection?: { close(code?: number, reason?: string): void };
+  storage?: PairingStateClearer;
+  onClearState?: () => void | Promise<void>;
+  fetch?: typeof globalThis.fetch;
+  signal?: AbortSignal;
+}
+
+export interface UnpairResult {
+  status: 'unpaired';
+}
+
+export function createMemoryPairingStorage(initial: StoredPairing | null = null): PairingStorage {
+  let current = initial ? { ...initial } : null;
+  return {
+    get(): StoredPairing | null {
+      return current ? { ...current } : null;
+    },
+    set(pairing: StoredPairing): void {
+      current = { ...pairing };
+    },
+    clear(): void {
+      current = null;
+    },
+  };
+}
+
 interface PairStartResponse {
   pairingCode: string;
   pollToken: string;
@@ -209,4 +256,37 @@ export async function completePairing(
     token: data.mobileToken,
     partnerName: data.partnerName,
   };
+}
+
+export async function unpair(options: UnpairOptions): Promise<UnpairResult> {
+  if (!options.token || options.token.trim().length === 0) {
+    throw new Error('Participant token must be a non-empty string');
+  }
+
+  const fetchImpl = options.fetch ?? globalThis.fetch;
+  const baseUrl = normalizeRelayUrl(options.relayUrl);
+
+  const response = await fetchImpl(`${baseUrl}/pair/unpair`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${options.token}`,
+    },
+    signal: options.signal,
+  });
+
+  if (response.ok) {
+    options.connection?.close(1000, 'unpaired');
+    await options.storage?.clear();
+    await options.onClearState?.();
+    const body = (await response.json()) as UnpairResult;
+    return { status: body.status ?? 'unpaired' };
+  }
+
+  if (response.status === 404) {
+    options.connection?.close(1000, 'pairing_not_found');
+    await options.storage?.clear();
+    await options.onClearState?.();
+  }
+
+  throw await parseRelayErrorResponse(response);
 }

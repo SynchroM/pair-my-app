@@ -10,6 +10,16 @@ export class RelayHttpError extends Error {
   }
 }
 
+export class RelayControlError extends Error {
+  readonly code: string;
+
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = 'RelayControlError';
+    this.code = code;
+  }
+}
+
 export async function parseRelayErrorResponse(response: Response): Promise<RelayHttpError> {
   const fallbackMessage = response.statusText || `HTTP ${response.status}`;
 

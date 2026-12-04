@@ -125,6 +125,7 @@ Called by either **Desktop Client** or **Mobile Client** to delete/invalidate an
 - **Errors:**
   - `401 Unauthorized` (`missing_token`)
   - `404 Not Found` (`pairing_not_found` — already unpaired or cleaned up; client should delete its local token)
+  - `429 Too Many Requests` (`rate_limited`)
 
 ---
 
@@ -136,6 +137,7 @@ Establishes the real-time connection for an Active Pairing.
 
 - **Authentication:** `token` query parameter (`desktopToken` or `mobileToken`).
   - If missing, unknown, unpaired, or expired by the 30-day inactivity cleanup, the Relay rejects/closes with code **`4001`** (`pairing_invalidated`). Clients MUST delete their local token upon receiving `4001`.
+- **Connection rate limit:** Generous per-IP upgrade limit (default 300 attempts/minute, returning `429 Too Many Requests` before WebSocket upgrade) to prevent connection/auth flooding without blocking legitimate NAT reconnects.
 - **Single active socket per role:**
   - If a newer connection authenticates for the same `(pairId, role)`, the Relay closes the previous socket with code **`4002`** (`session_replaced`).
 - **Keepalive:**

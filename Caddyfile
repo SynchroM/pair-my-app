@@ -1,0 +1,15 @@
+{$RELAY_DOMAIN:localhost} {
+	# Strip query strings and Authorization headers from any access log so WS ?token= and Bearer secrets are never logged.
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp "\\?.*$" ""
+				request>headers>Authorization delete
+			}
+		}
+	}
+
+	reverse_proxy relay:3000
+}

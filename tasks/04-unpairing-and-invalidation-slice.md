@@ -22,5 +22,5 @@ Implement unpairing from either Desktop or Mobile across `server/` and `sdk/`, e
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] E2E test (peer online): Desktop calls `unpair()` while Mobile is connected → Mobile receives `4001`, clears its local state, does not reconnect, and subsequent connects fail with `4001`.
-- [ ] E2E test (peer offline): Mobile disconnects, Desktop calls `unpair()`, Mobile later tries `connect()` → rejected with `4001`, clears its local state; calling `unpair()` again returns `404` and clears local state cleanly.
+- [x] E2E test (peer online): Desktop calls `unpair()` while Mobile is connected → Mobile receives `4001`, clears its local state, does not reconnect, and subsequent connects fail with `4001`.
+- [x] E2E test (peer offline): Mobile disconnects, Desktop calls `unpair()`, Mobile later tries `connect()` → rejected with `4001`, clears its local state; calling `unpair()` again returns `404` and clears local state cleanly.

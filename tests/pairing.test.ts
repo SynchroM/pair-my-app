@@ -191,10 +191,10 @@ describe('Pairing Flow & QR Payload E2E', () => {
 
     const trackedFetch: typeof globalThis.fetch = async (input, init) => {
       inFlight += 1;
-      const requestAt = Date.now();
+      const requestAt = performance.now();
       try {
         const res = await globalThis.fetch(input, init);
-        const responseAt = Date.now();
+        const responseAt = performance.now();
         pollEvents.push({ requestAt, responseAt, inFlight });
         return res;
       } finally {

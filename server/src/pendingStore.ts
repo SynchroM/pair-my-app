@@ -2,6 +2,14 @@ import crypto from 'node:crypto';
 
 export const PENDING_PAIRING_TTL_MS = 10 * 60 * 1000;
 export const COMPLETED_HANDOFF_GRACE_MS = 60 * 1000;
+export const DEFAULT_MAX_PENDING_PAIRINGS = 1_000;
+
+export class PendingCapacityError extends Error {
+  constructor(message = 'Pending pairing capacity exceeded') {
+    super(message);
+    this.name = 'PendingCapacityError';
+  }
+}
 
 export interface PendingPairing {
   pairingCode: string;
@@ -33,6 +41,7 @@ type PollEntry =
 export interface PendingPairingStoreOptions {
   now?: () => number;
   ttlMs?: number;
+  maxPending?: number;
 }
 
 export class PendingPairingStore {
@@ -40,14 +49,20 @@ export class PendingPairingStore {
   private readonly byPollToken = new Map<string, PollEntry>();
   private readonly now: () => number;
   private readonly ttlMs: number;
+  private readonly maxPending: number;
 
   constructor(options: PendingPairingStoreOptions = {}) {
     this.now = options.now ?? Date.now;
     this.ttlMs = options.ttlMs ?? PENDING_PAIRING_TTL_MS;
+    this.maxPending = options.maxPending ?? DEFAULT_MAX_PENDING_PAIRINGS;
   }
 
   create(appId: string, desktopName: string): PendingPairing {
     this.pruneExpired();
+
+    if (this.byPollToken.size >= this.maxPending) {
+      throw new PendingCapacityError();
+    }
 
     const pairingCode = crypto.randomBytes(24).toString('base64url');
     const pollToken = crypto.randomBytes(32).toString('base64url');

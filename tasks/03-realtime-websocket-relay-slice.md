@@ -24,6 +24,6 @@ Implement real-time binary message forwarding and JSON control feedback (`peer_o
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] E2E test in `tests/` connects paired Desktop and Mobile SDK clients to the real Relay and verifies bidirectional `string` and `Uint8Array` messaging.
-- [ ] E2E test verifies `peer_online` / `peer_offline` events and that sending while the peer is offline emits a `peer_offline` error (and the message is not delivered when the peer reconnects later).
-- [ ] E2E test verifies: invalid token closes with `4001`, duplicate role connection closes old socket with `4002`, and frames > 1 MB close with `1009`.
+- [x] E2E test in `tests/` connects paired Desktop and Mobile SDK clients to the real Relay and verifies bidirectional `string` and `Uint8Array` messaging.
+- [x] E2E test verifies `peer_online` / `peer_offline` events and that sending while the peer is offline emits a `peer_offline` error (and the message is not delivered when the peer reconnects later).
+- [x] E2E test verifies: invalid token closes with `4001`, duplicate role connection closes old socket with `4002`, and frames > 1 MB close with `1009`.

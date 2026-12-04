@@ -21,8 +21,8 @@ Implement all remaining storage protection, rate limiting, namespace allowlistin
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] Integration tests verify `429` after 10 attempts and recovery after the 1-minute cooldown (using injectable clock/timers).
-- [ ] Integration test verifies `ALLOWED_APP_IDS` allows listed apps and returns `403` for unlisted apps (and allows any valid `appId` when unset).
-- [ ] Integration test verifies `503` when pending RAM cap or `MAX_PAIRINGS` is reached.
-- [ ] E2E test verifies WebSocket `rate_limited` error above 60 msg/s.
-- [ ] Integration test verifies 30-day inactivity cleanup deletes stale pairings and leaves recent ones untouched, and a stale peer reconnecting afterward receives `4001`.
+- [x] Integration tests verify `429` after 10 attempts and recovery after the 1-minute cooldown (using injectable clock/timers).
+- [x] Integration test verifies `ALLOWED_APP_IDS` allows listed apps and returns `403` for unlisted apps (and allows any valid `appId` when unset).
+- [x] Integration test verifies `503` when pending RAM cap or `MAX_PAIRINGS` is reached.
+- [x] E2E test verifies WebSocket `rate_limited` error above 60 msg/s.
+- [x] Integration test verifies 30-day inactivity cleanup deletes stale pairings and leaves recent ones untouched, and a stale peer reconnecting afterward receives `4001`.

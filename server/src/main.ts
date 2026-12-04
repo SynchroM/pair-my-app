@@ -6,6 +6,10 @@ async function main(): Promise<void> {
   const app = buildApp({
     dbPath: config.dbPath,
     logger: { level: config.logLevel },
+    allowedAppIds: config.allowedAppIds,
+    maxPairings: config.maxPairings,
+    maxPendingPairings: config.maxPendingPairings,
+    trustProxy: config.trustProxy,
   });
 
   const shutdown = async (signal: string): Promise<void> => {

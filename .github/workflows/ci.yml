@@ -33,3 +33,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify Docker image build
+        run: docker build -t pairmyapp-relay:ci .

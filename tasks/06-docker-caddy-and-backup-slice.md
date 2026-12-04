@@ -19,6 +19,6 @@ Package the Relay into a production-ready multi-stage Docker container with Dock
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] `docker build` succeeds cleanly.
-- [ ] E2E container smoke test: start container with mounted temp volume, verify `GET /healthz` returns `200`, create a pairing, restart container, verify pairing persists across restart.
-- [ ] Backup & restore script test: run backup script against an active SQLite file, verify 4-day retention pruning, stop container, restore backup file, restart container, and confirm pairings are intact.
+- [x] `docker build` succeeds cleanly.
+- [x] E2E container smoke test: start container with mounted temp volume, verify `GET /healthz` returns `200`, create a pairing, restart container, verify pairing persists across restart.
+- [x] Backup & restore script test: run backup script against an active SQLite file, verify 4-day retention pruning, stop container, restore backup file, restart container, and confirm pairings are intact.
