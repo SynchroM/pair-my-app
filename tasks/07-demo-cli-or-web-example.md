@@ -17,7 +17,7 @@ Enable CORS on the Relay for direct browser-to-Relay communication, build two in
   - Support optional `CORS_ORIGINS` env var (default `*` when unset/empty so browser SPAs can connect directly; comma-separated origin allowlist when configured).
   - Expose `CORS_ORIGINS` in `docker-compose.yml` and document CORS behavior in `docs/protocol.md`.
 - **Two Independent React + Vite SPAs in `demo/` (Option A):**
-  - Separate static React + TypeScript + Vite SPAs in `demo/desktop/` (e.g. port `5173`) and `demo/mobile/` (e.g. port `5174`) with isolated origins and `localStorage` state, coordinated via scripts in `demo/package.json` (`dev`, `build`, `typecheck`).
+  - Separate static React + TypeScript + Vite SPAs in `demo/desktop/` (e.g. port `5173`) and `demo/mobile/` (e.g. port `5174`) with isolated origins and `localStorage` state, coordinated via scripts in `demo/package.json` (`dev:desktop`, `dev:mobile`, `build`, `typecheck`).
   - **Desktop SPA (`demo/desktop/`):**
     - Configurable `relayUrl` (default `http://localhost:3000`), `appId`, `deviceName`, and optional QR target base URL.
     - Starts pairing via `startPairing()` and generates the QR payload via `buildQrPayload(...)`.

@@ -43,16 +43,19 @@ Requires **Node.js 26 LTS**.
    npm run start -w @pairmyapp/server
    ```
 
-3. **Start both Demo SPAs** in a second terminal:
+3. **Start the Desktop Demo SPA** in a second terminal (`http://localhost:5173`):
 
    ```bash
-   npm run dev -w @pairmyapp/demo
+   npm run dev:desktop -w @pairmyapp/demo
    ```
 
-   - **Desktop SPA:** `http://localhost:5173`
-   - **Mobile SPA:** `http://localhost:5174`
+4. **Start the Mobile Demo SPA** in a third terminal (`http://localhost:5174`):
 
-4. **Pair and chat on `localhost`:**
+   ```bash
+   npm run dev:mobile -w @pairmyapp/demo
+   ```
+
+5. **Pair and chat on `localhost`:**
    - In the Desktop SPA (`:5173`), click **Start Pairing** to render a QR code SVG and a copyable QR payload string.
    - Copy the QR payload string and paste it into the Mobile SPA (`:5174`), or open the generated URL directly on `:5174/?code=...&relay=...&appId=...`, then click **Complete Pairing**.
    - Both sides connect over WebSocket, show live `Peer Online` / `Peer Offline` status, persist their pairing in `localStorage` across reloads, exchange real-time messages, and support **Unpair** (which closes the peer with code `4001` and clears local tokens).
