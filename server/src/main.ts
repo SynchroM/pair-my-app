@@ -7,6 +7,7 @@ async function main(): Promise<void> {
     dbPath: config.dbPath,
     logger: { level: config.logLevel },
     allowedAppIds: config.allowedAppIds,
+    corsOrigins: config.corsOrigins,
     maxPairings: config.maxPairings,
     maxPendingPairings: config.maxPendingPairings,
     trustProxy: config.trustProxy,

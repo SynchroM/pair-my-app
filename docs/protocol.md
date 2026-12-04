@@ -13,6 +13,11 @@ Protocol-first contract for the Relay HTTP API and WebSocket broker. Any client 
   ```json
   { "error": "error_code", "message": "Human-readable explanation" }
   ```
+- **CORS (Browser SPAs):**
+  - All HTTP endpoints return CORS headers (`Access-Control-Allow-Methods: GET, POST, OPTIONS`, `Access-Control-Allow-Headers: Content-Type, Authorization`, `Access-Control-Expose-Headers: Retry-After`) and respond to `OPTIONS` preflight requests with `204 No Content` (without consuming pairing rate limits).
+  - Controlled via the optional `CORS_ORIGINS` environment variable:
+    - Unset, empty, or `*` (default): sets `Access-Control-Allow-Origin: *` so browser SPAs on any origin can connect directly.
+    - Comma-separated origin allowlist (e.g. `https://desktop.example.com,https://mobile.example.com`): echoes matching request `Origin` headers in `Access-Control-Allow-Origin` and sets `Vary: Origin`; unlisted origins do not receive `Access-Control-Allow-Origin`.
 
 ---
 

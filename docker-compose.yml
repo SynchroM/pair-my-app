@@ -12,6 +12,7 @@ services:
       MAX_PAIRINGS: ${MAX_PAIRINGS:-10000}
       MAX_PENDING_PAIRINGS: ${MAX_PENDING_PAIRINGS:-1000}
       ALLOWED_APP_IDS: ${ALLOWED_APP_IDS:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
     volumes:
       - relay_data:/data
     expose:

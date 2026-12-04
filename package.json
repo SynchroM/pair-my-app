@@ -16,12 +16,14 @@
     "lint:fix": "biome check --write .",
     "typecheck": "npm run build -w sdk && npm run typecheck --workspaces --if-present && tsc --noEmit -p tests/tsconfig.json",
     "test": "rstest run",
+    "test:e2e": "rstest run --config rstest.e2e.config.ts",
     "build": "npm run build -w sdk && npm run build -w server && npm run build -w demo"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@rstest/core": "^0.12.6",
     "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
     "typescript": "^7.0.2"
   }
 }

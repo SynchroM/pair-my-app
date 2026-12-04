@@ -7,6 +7,7 @@ export interface RelayConfig {
   dbPath: string;
   logLevel: string;
   allowedAppIds: string[] | undefined;
+  corsOrigins: string[] | undefined;
   maxPairings: number;
   maxPendingPairings: number;
   trustProxy: boolean | string;
@@ -43,6 +44,23 @@ function parseAllowedAppIds(raw: string | undefined): string[] | undefined {
   return list.length > 0 ? list : undefined;
 }
 
+function parseCorsOrigins(raw: string | undefined): string[] | undefined {
+  if (!raw) {
+    return undefined;
+  }
+
+  const list = raw
+    .split(',')
+    .map((entry) => entry.trim().replace(/\/+$/, ''))
+    .filter((entry) => entry.length > 0);
+
+  if (list.length === 0 || list.includes('*')) {
+    return undefined;
+  }
+
+  return list;
+}
+
 function parseTrustProxy(raw: string | undefined): boolean | string {
   if (raw === undefined || raw.trim() === '') {
     return false;
@@ -74,6 +92,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): RelayConfig {
     dbPath: env.DB_PATH ?? './data/pairmyapp.db',
     logLevel: env.LOG_LEVEL ?? 'info',
     allowedAppIds: parseAllowedAppIds(env.ALLOWED_APP_IDS),
+    corsOrigins: parseCorsOrigins(env.CORS_ORIGINS),
     maxPairings: parsePositiveInt(env.MAX_PAIRINGS, DEFAULT_MAX_PAIRINGS, 'MAX_PAIRINGS'),
     maxPendingPairings: parsePositiveInt(
       env.MAX_PENDING_PAIRINGS,

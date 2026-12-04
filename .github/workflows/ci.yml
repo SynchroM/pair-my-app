@@ -34,5 +34,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Browser E2E Tests
+        run: npm run test:e2e
+
       - name: Verify Docker image build
         run: docker build -t pairmyapp-relay:ci .

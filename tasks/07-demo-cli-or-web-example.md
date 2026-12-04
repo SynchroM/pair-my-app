@@ -37,6 +37,6 @@ Enable CORS on the Relay for direct browser-to-Relay communication, build two in
 
 ## Acceptance Criteria & E2E Verification
 
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` pass across the full monorepo including `demo/` (`desktop` and `mobile` SPAs).
-- [ ] Integration tests verify Relay CORS headers and `OPTIONS` preflight behavior (default `*` and `CORS_ORIGINS` allowlist).
-- [ ] Real browser E2E test (`npm run test:e2e`) passes against the built `demo/desktop/` + `demo/mobile/` SPAs on separate origins and a local Relay (verifying CORS, QR SVG + payload string pairing, chat, reload persistence, and unpair/`4001` cleanup).
+- [x] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` pass across the full monorepo including `demo/` (`desktop` and `mobile` SPAs).
+- [x] Integration tests verify Relay CORS headers and `OPTIONS` preflight behavior (default `*` and `CORS_ORIGINS` allowlist).
+- [x] Real browser E2E test (`npm run test:e2e`) passes against the built `demo/desktop/` + `demo/mobile/` SPAs on separate origins and a local Relay (verifying CORS, QR SVG + payload string pairing, chat, reload persistence, and unpair/`4001` cleanup).

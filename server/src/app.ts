@@ -24,6 +24,7 @@ export interface BuildAppOptions {
   trustProxy?: FastifyServerOptions['trustProxy'];
   now?: () => number;
   allowedAppIds?: string[] | Set<string>;
+  corsOrigins?: string[] | Set<string>;
   maxPairings?: number;
   maxPendingPairings?: number;
   pairingRateLimit?: RateLimitConfig;
@@ -111,6 +112,41 @@ export function buildApp(options: BuildAppOptions = {}): RelayApp {
   const server = Fastify({
     logger: buildLoggerOption(options.logger),
     ...(options.trustProxy !== undefined ? { trustProxy: options.trustProxy } : {}),
+  });
+
+  const corsOriginsList = options.corsOrigins
+    ? [...options.corsOrigins]
+        .map((origin) => origin.trim().replace(/\/+$/, ''))
+        .filter((origin) => origin.length > 0)
+    : [];
+  const allowedCorsOrigins =
+    corsOriginsList.length > 0 && !corsOriginsList.includes('*') ? new Set(corsOriginsList) : null;
+
+  const CORS_ALLOW_METHODS = 'GET, POST, OPTIONS';
+  const CORS_ALLOW_HEADERS = 'Content-Type, Authorization';
+  const CORS_EXPOSE_HEADERS = 'Retry-After';
+
+  server.addHook('onRequest', async (request, reply) => {
+    if (allowedCorsOrigins === null) {
+      reply.header('Access-Control-Allow-Origin', '*');
+      reply.header('Access-Control-Allow-Methods', CORS_ALLOW_METHODS);
+      reply.header('Access-Control-Allow-Headers', CORS_ALLOW_HEADERS);
+      reply.header('Access-Control-Expose-Headers', CORS_EXPOSE_HEADERS);
+    } else {
+      reply.header('Vary', 'Origin');
+      const originHeader = request.headers.origin;
+      const origin = typeof originHeader === 'string' ? originHeader.trim() : undefined;
+      if (origin && allowedCorsOrigins.has(origin)) {
+        reply.header('Access-Control-Allow-Origin', origin);
+        reply.header('Access-Control-Allow-Methods', CORS_ALLOW_METHODS);
+        reply.header('Access-Control-Allow-Headers', CORS_ALLOW_HEADERS);
+        reply.header('Access-Control-Expose-Headers', CORS_EXPOSE_HEADERS);
+      }
+    }
+
+    if (request.method === 'OPTIONS') {
+      return reply.code(204).send();
+    }
   });
 
   server.setNotFoundHandler((request, reply) => {

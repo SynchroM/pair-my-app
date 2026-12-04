@@ -8,10 +8,12 @@
   "files": {
     "includes": [
       "**/*.ts",
+      "**/*.tsx",
       "**/*.js",
       "**/*.mts",
       "**/*.mjs",
       "**/*.json",
+      "**/*.css",
       "!**/dist",
       "!**/node_modules",
       "!**/coverage"
